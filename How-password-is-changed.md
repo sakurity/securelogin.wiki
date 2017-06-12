@@ -35,13 +35,13 @@ Most important question is how do we get the list of providers we used this prof
 
 1) Manually enter the list - always an option but the user must not forget anything, so let's find something more convenient.
 
-2) Load from localStorage (`visited` is an array of visited providers). If you retain access to your device, it has everything you need. If original device is lost 
+2) Load from localStorage (`visited` is an array of visited providers). If you retain access to your device, it has everything you need. If original device is lost, we recommend to check history from other devices where it was used + enter manually + add a list of top 1000-10k websites.
 
-3) Every usage is tracked and stored on central authority as relation pubkey<->provider. The user can request their history (with a signed request of course). Could be encrypted (No Knowledge) but initially is plain text for analytics of the protocol.
+3) Every usage is tracked and stored on central authority as relation pubkey<->provider. The user can request their history and add to the list so nothing would be missed at all. Could be encrypted (No Knowledge) but initially is plain text for analytics purposes.
 
 4) Meanwhile using the stats we can figure out most popular providers (1000-10k most used) and share the list with other websites or build-in the client. This is to make sure most important account will be changed first and for sure (and if something goes wrong with the history database). Other less critical accounts can be updated manually (1).
 
-Currently SecureLogin implements 1 and 2 offering a textarea where user sees providers from localStorage and can add some manually. (4) will be added once it gets initial adoption. 3 (per-user history) could be added after estimating the cost of the server for this task. But without centralized history 1+2+4 are entirely functional and convenient enough to cover most cases.
+Currently SecureLogin implements 1 and 2 offering a textarea where user sees providers from localStorage and can add some manually. (4) will be added once it gets any adoption (a dozen of services). 3 (per-user history) could be added in the future, but should never be single point of failure - without centralized history 1+2+4 are entirely functional and convenient enough to cover most cases.
 
 
 
