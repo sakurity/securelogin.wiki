@@ -27,7 +27,7 @@ This is why rotation of credentials is part of the protocol. Every client must i
   end
 ```
 
-On the surface it looks like a regular password change but under the hood it creates a new profile with email=same email and pw=new pw. Then it hits the list of providers and tells them to change old credentials to new ones. When all providers are notified, the credentials based on old pw are replaced with new generated key.
+On the surface in UI it looks like a regular password change (Password Change button and New Password input) but under the hood it derives a new profile with email=current email and pw=new pw. Then it hits the list of providers and tells them to change from old profile to new one. When all providers are notified and respond with `changed`, the credentials based on old pw are replaced with new generated key.
 
 When provider receives an sltoken with scope=`mode=change&to=new_token` it must make sure its valid with `verify` method. Then it finds the user with given pubkey, and verifies given new_token (which is regular sign in token ie it has empty scope). If all checks passed, pubkey and secret must be changed to new ones from new_token.
 
